@@ -16,4 +16,12 @@ public class LaserScript : MonoBehaviour
     {
         Rigidbody.linearVelocity = new Vector2(SpeedX, SpeedY);
     }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.gameObject.CompareTag("Enemy"))
+        {
+            Destroy(gameObject);
+        }
+    }
 }
