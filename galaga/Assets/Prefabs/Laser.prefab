@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 313027092974985344}
   - component: {fileID: 6748527117256308222}
   m_Layer: 0
-  m_Name: laserRed01_0
+  m_Name: Laser
   m_TagString: Laser
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1392933187468337125, guid: c22abe150c3aeb646aee616f12df26ff, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -173,4 +173,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LaserScript
   Rigidbody: {fileID: 0}
   SpeedX: 0
-  SpeedY: 8
+  SpeedY: 18
