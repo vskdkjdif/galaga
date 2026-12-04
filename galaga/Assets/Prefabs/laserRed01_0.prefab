@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3002914101717749013}
   - component: {fileID: 5949605836107909139}
   - component: {fileID: 313027092974985344}
+  - component: {fileID: 6748527117256308222}
   m_Layer: 0
   m_Name: laserRed01_0
   m_TagString: Untagged
@@ -124,7 +125,7 @@ CapsuleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -158,3 +159,18 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &6748527117256308222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229735386311226674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9e4fc77708d27248acc09ea03dd2bdb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LaserScript
+  Rigidbody: {fileID: 0}
+  SpeedX: 0
+  SpeedY: 8
