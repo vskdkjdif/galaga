@@ -6,13 +6,19 @@ public class StarScript : MonoBehaviour
     SpriteRenderer SpriteRenderer;
     public float MoveSpeed;
 
-    public float BlinkTimer;
+    public float BonusMoveSpeed;
 
-    public float BlinkRate;
+    public int CurrentLevelTest;
+
+    public StarSpawnerScript StarSpawnerScript;
+
+    public int GlowLayer1;
+
+    public int GlowLayer2;
 
     void Start()
     {
-        BlinkTimer = Random.Range(0, BlinkRate);
+        StarSpawnerScript = FindAnyObjectByType<StarSpawnerScript>();
 
         SpriteRenderer = GetComponent<SpriteRenderer>();
 
@@ -31,25 +37,48 @@ public class StarScript : MonoBehaviour
         {
             SpriteRenderer.color = new Color(Random.Range(0, 2), Random.Range(0, 2), RandomColorFloat);
         }
+
+        GlowLayer1 = Random.Range(1, 5);
+
+        if(GlowLayer1 == 4)
+        {
+            GlowLayer2 = 1;
+        }
+        else
+        {
+            GlowLayer2 = GlowLayer1 + 1;
+        }
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        GetComponent<Rigidbody2D>().linearVelocityY = MoveSpeed;
+        GetComponent<Rigidbody2D>().linearVelocityY = MoveSpeed - BonusMoveSpeed;
     }
 
     void Update()
     {
-        if(BlinkTimer >= BlinkRate)
+        BonusMoveSpeed = (1f / 6f) * CurrentLevelTest;
+        if (CurrentLevelTest > 15)
         {
-            BlinkTimer = 0;
-
-            float Transparency = SpriteRenderer.color.a;
-
-            SpriteRenderer.color = new Color(SpriteRenderer.color.r, SpriteRenderer.color.g, SpriteRenderer.color.b, Transparency * -1);
+            BonusMoveSpeed = (1f / 6f) * 15;
         }
 
-        BlinkTimer += Time.deltaTime;
+       if(StarSpawnerScript.CurrentStarGlowLayer == GlowLayer1 || StarSpawnerScript.CurrentStarGlowLayer == GlowLayer2)
+        {
+            SpriteRenderer.color = new Color(SpriteRenderer.color.r, SpriteRenderer.color.g, SpriteRenderer.color.b, 1);
+        }
+        else
+        {
+            SpriteRenderer.color = new Color(SpriteRenderer.color.r, SpriteRenderer.color.g, SpriteRenderer.color.b, 0);
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.gameObject.CompareTag("StarOffscreen"))
+        {
+            Destroy(gameObject);
+        }
     }
 }
