@@ -42,17 +42,17 @@ public class StarSpawnerScript : MonoBehaviour
 
         BlinkTimer += Time.deltaTime;
 
-        BonusSpawnRate = (1f / 1500f) * StarScript.CurrentLevelTest;
+        BonusSpawnRate = ((1f / 1400f) * StarScript.CurrentLevelTest);
         if (StarScript.CurrentLevelTest > 15)
         {
-            BonusSpawnRate = (1f / 1500f) * 15;
+            BonusSpawnRate = (1f / 1400f) * 15;
         }
 
         if (SpawnTimer >= SpawnRate - BonusSpawnRate)
         {
             Instantiate(Star, new Vector2(Random.Range(-SpawnX, SpawnX), 4.2f), Quaternion.identity);
 
-            Stars = FindObjectsByType<StarScript>();
+            Stars = FindObjectsByType<StarScript>(); 
             print(Stars.Count());
 
             SpawnTimer = 0;

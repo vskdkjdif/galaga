@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.9287524, y: -1.417467, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.7534021, y: 0.75340205, z: 0.9234}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -590947418329346848, guid: 67ec160506e9a5d488d8feea4e1a558f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -312,5 +312,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   movespeeed: 5
-  moveVector: {x: 0, y: 0}
+  moveVector: 0
   laserShot: {fileID: 229735386311226674, guid: 522f557288081f34896ae7681172e242, type: 3}

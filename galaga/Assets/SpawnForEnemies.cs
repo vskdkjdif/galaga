@@ -8,6 +8,8 @@ public class SpawnForEnemies : MonoBehaviour
     [SerializeField] List<Transform> enemySpawnPos;
     [SerializeField] float SpawnDelay;
 
+    [SerializeField] int enemyWaveSize;
+
     private void Start()
     {
 
@@ -17,9 +19,13 @@ public class SpawnForEnemies : MonoBehaviour
     IEnumerator SpawnEnemy()
     {
 
-        yield return new WaitForSeconds(SpawnDelay);
 
-        Instantiate(enemyPrefab, enemySpawnPos[Random.Range(0, enemySpawnPos.Count)].position, Quaternion.identity);
-        StartCoroutine(SpawnEnemy());
+        if(enemyWaveSize !< 1)
+        {
+            Instantiate(enemyPrefab, enemySpawnPos[Random.Range(0, enemySpawnPos.Count)].position, Quaternion.identity);
+            enemyWaveSize -= 1;
+            yield return new WaitForSeconds(SpawnDelay);
+            StartCoroutine(SpawnEnemy());
+        }
     }
 }
