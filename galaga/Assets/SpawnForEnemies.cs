@@ -19,13 +19,18 @@ public class SpawnForEnemies : MonoBehaviour
     IEnumerator SpawnEnemy()
     {
 
-
-        if(enemyWaveSize !< 1)
+        if (enemyWaveSize !< 1)
         {
-            Instantiate(enemyPrefab, enemySpawnPos[Random.Range(0, enemySpawnPos.Count)].position, Quaternion.identity);
+            SpawnEnemy(enemyPrefab, enemySpawnPos[Random.Range(0, enemySpawnPos.Count)].position);
             enemyWaveSize -= 1;
             yield return new WaitForSeconds(SpawnDelay);
             StartCoroutine(SpawnEnemy());
         }
+    }
+
+
+    public void SpawnEnemy(GameObject EnemyType, Vector2 EnemySpawnPos)
+    {
+        Instantiate(EnemyType, EnemySpawnPos, Quaternion.identity);
     }
 }

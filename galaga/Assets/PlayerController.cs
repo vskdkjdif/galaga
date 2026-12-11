@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,6 +9,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float moveVector;
     [SerializeField] GameObject laserShot;
     Rigidbody2D playerRB;
+
+    public PlayerLaserScript[] ActivePlayerLasers;
     private void Start()
     {
         playerRB = GetComponent<Rigidbody2D>();
@@ -16,7 +19,11 @@ public class PlayerController : MonoBehaviour
     {
         if (context.started)
         {
-            Instantiate(laserShot, transform.position, transform.rotation);
+            ActivePlayerLasers = FindObjectsByType<PlayerLaserScript>();
+            if(ActivePlayerLasers.Count() < 2)
+            {
+                Instantiate(laserShot, transform.position, transform.rotation);
+            }
         }
     }
 

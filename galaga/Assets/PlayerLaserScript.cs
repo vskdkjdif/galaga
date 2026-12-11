@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class LaserScript : MonoBehaviour
+public class PlayerLaserScript : MonoBehaviour
 {
     public Rigidbody2D Rigidbody;
 
